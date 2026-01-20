@@ -25,16 +25,29 @@ library
   other-extensions:    OverloadedStrings
                        RecordWildCards
   build-depends:         base            >= 4.7  && < 5
-                       , bytestring      >= 0.10 && < 0.11
-                       , text            >= 1.1  && < 1.3
-                       , aeson           >= 0.8 && < 0.10 || >= 0.11 && < 1.6
+                       , bytestring      >= 0.10 && < 0.13
+                       , text            >= 1.1  && < 2.2
+                       , aeson           >= 0.8 && < 0.10 || >= 0.11 && < 2.3
                        , http-client
                        , http-client-tls
                        , http-types
                        , stripe-core
 
+executable Test
+    main-is:          Test.hs
+    hs-source-dirs:   .
+    default-language: Haskell2010
+    build-depends:    base                >= 4.7  && < 5
+                    , aeson
+                    , free                >= 4.10 && < 6
+                    , stripe-core
+                    , http-client
+                    , stripe-http-client
+    ghc-options:      -Wall -threaded -rtsopts
+
 Test-Suite tests
     type:             exitcode-stdio-1.0
+    buildable:        False
     main-is:          Main.hs
     hs-source-dirs:   tests
     default-language: Haskell2010
