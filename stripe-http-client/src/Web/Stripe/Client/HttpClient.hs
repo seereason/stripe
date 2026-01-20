@@ -124,7 +124,7 @@ callAPI man fromJSON' config stripeRequest = do
                   , Http.secure = endpointProtocol (fromMaybe defaultEndpoint (stripeEndpoint config)) == HTTPS
                   , Http.host = endpointUrl $ fromMaybe defaultEndpoint (stripeEndpoint config)
                   , Http.port = endpointPort $ fromMaybe defaultEndpoint (stripeEndpoint config)
-                  , Http.path = "/v1/" <> TE.encodeUtf8 (S.endpoint stripeRequest)
+                  , Http.path = TE.encodeUtf8 (S.endpoint stripeRequest)
                   , Http.requestHeaders = [
                         ("Stripe-Version", toBytestring stripeVersion)
                       , ("Connection", "Keep-Alive")
