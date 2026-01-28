@@ -90,7 +90,7 @@ withConnection ep f =
 ------------------------------------------------------------------------------
 -- | Debug Helper
 debug :: Bool
-debug = True
+debug = False
 
 ------------------------------------------------------------------------------
 -- | convert from stripe-core Method type to http-stream Method type
