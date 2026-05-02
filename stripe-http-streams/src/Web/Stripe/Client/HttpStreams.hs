@@ -22,7 +22,8 @@ module Web.Stripe.Client.HttpStreams
 
 import           Control.Exception          (SomeException, finally, try)
 import           Control.Monad              (when)
-import           Data.Aeson                 (Result(..), FromJSON, Value, fromJSON, json')
+import           Data.Aeson                 (Result(..), FromJSON, Value, fromJSON)
+import           Data.Aeson.Parser.Internal (json')
 import qualified Data.ByteString            as S
 import           Data.Monoid                (mempty, (<>))
 import           Data.Maybe                 (fromMaybe)
